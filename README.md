@@ -48,11 +48,39 @@ This middleware is responsible for **identifying** the user before any rate limi
 
 ---
 
+### C. Middleware Performance Monitoring (Bonus)
+To ensure optimal performance, we implemented **Execution Timing** for each middleware. This allows us to track internal latency for granular debugging.
+
+**Logs to Monitor**
+You will see the following INFO logs in the console for each request:
+```text
+INFO: Middleware [RequestLoggingFilter] logic took 2 ms
+INFO: Middleware [JwtAuthenticationFilter] logic took 5 ms
+INFO: Middleware [RateLimitInterceptor] logic took 1 ms (ALLOWED)
+```
+
+**Implementation Logic**
+Each filter captures `System.currentTimeMillis()` at the start of its execution and logs the difference before passing control to the `filterChain` (or returning a response).
+
+---
+
 ## 2. High-Level Flow Diagram
 Before the request reaches the `UrlServiceImpl.java` to actually shorten the URL, it must pass through a series of "Gates" (Filters).
 
-<img width="192" height="617" alt="Screenshot 2026-01-12 at 4 24 38 PM" src="https://github.com/user-attachments/assets/eb105293-3644-42d5-af50-ca074ead2246" />
-
+```mermaid
+graph TD
+    User(Client) --> A[RequestLoggingFilter]
+    A --> B{Spring Security Chain}
+    subgraph "Security Chain (Ordered)"
+        B --> C[JwtAuthenticationFilter]
+        C --> D[RateLimitInterceptor]
+    end
+    D --> E[Spring Security Authorization]
+    E --> F[DispatcherServlet]
+    F --> G[UrlController]
+    G --> H[UrlServiceImpl]
+    H --> DB[(Database)]
+```
 
 ---
 

@@ -1,0 +1,26 @@
+-------------------------------------------------------------------------------
+Test set: com.url_shortner.project.security.RateLimitIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 2.128 s <<< FAILURE! -- in com.url_shortner.project.security.RateLimitIntegrationTest
+com.url_shortner.project.security.RateLimitIntegrationTest.testRedirectRateLimit -- Time elapsed: 0.353 s <<< FAILURE!
+java.lang.AssertionError: Response should contain header 'X-Response-Time'
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:39)
+	at org.springframework.test.util.AssertionErrors.assertTrue(AssertionErrors.java:73)
+	at org.springframework.test.web.servlet.result.HeaderResultMatchers.lambda$exists$4(HeaderResultMatchers.java:98)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.url_shortner.project.security.RateLimitIntegrationTest.testRedirectRateLimit(RateLimitIntegrationTest.java:78)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.url_shortner.project.security.RateLimitIntegrationTest.testShortenRateLimit -- Time elapsed: 0.032 s <<< FAILURE!
+java.lang.AssertionError: Response should contain header 'X-Response-Time'
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:39)
+	at org.springframework.test.util.AssertionErrors.assertTrue(AssertionErrors.java:73)
+	at org.springframework.test.web.servlet.result.HeaderResultMatchers.lambda$exists$4(HeaderResultMatchers.java:98)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.url_shortner.project.security.RateLimitIntegrationTest.testShortenRateLimit(RateLimitIntegrationTest.java:48)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
